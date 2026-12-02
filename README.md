@@ -112,6 +112,10 @@ The backend stores data in `/app/data/vastu.db` inside the container. Docker Com
 
 The database table is initialized automatically at backend startup. If no records exist, the application creates sample records for `sector_n1` and `sector_brahma`.
 
+## Contributors
+
+- **Me**
+
 ## Customization
 
 - Edit chart sectors and SVG structure in `frontend/public/vastu.svg`.
