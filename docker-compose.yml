@@ -1,0 +1,24 @@
+# v1.0.0 - Initial release
+# Docker Compose orchestration for the Vastu Interactive application
+version: '3.8'
+
+services:
+  # The backend service runs the Python FastAPI server
+  backend:
+    build: ./backend
+    container_name: vastu_backend
+    volumes:
+      # Mount a local directory to persist the SQLite database
+      - ./backend_data:/app/data
+    restart: unless-stopped
+
+  # The frontend service runs Nginx to serve static files and proxy API calls
+  frontend:
+    build: ./frontend
+    container_name: vastu_frontend
+    ports:
+      # Expose port 8080 to the host machine
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

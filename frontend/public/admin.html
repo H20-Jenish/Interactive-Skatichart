@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vastu Admin Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #1e293b;
+            --card-bg: #334155;
+            --primary: #818cf8;
+            --primary-hover: #6366f1;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --border: #475569;
+        }
+        body { font-family: 'Inter', sans-serif; margin: 0; padding: 0; background-color: var(--bg-color); color: var(--text-main); height: 100vh; display: flex; flex-direction: column; }
+        
+        nav { background-color: var(--card-bg); padding: 1rem 2rem; box-shadow: 0 1px 4px rgba(0,0,0,0.4); display: flex; justify-content: space-between; align-items: center; z-index: 10; }
+        nav h1 { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--text-main); }
+        nav a { text-decoration: none; color: var(--text-main); background-color: var(--border); padding: 0.5rem 1rem; border-radius: 0.375rem; font-weight: 600; font-size: 0.875rem; transition: background-color 0.2s; }
+        nav a:hover { background-color: #64748b; color: white; }
+        
+        .main-content { display: flex; flex: 1; overflow: hidden; padding: 1rem; gap: 1rem; box-sizing: border-box; }
+        
+        /* Preview Container - Padding removed to maximize height */
+        .preview-container { 
+            flex: 1; background: var(--card-bg); border-radius: 1rem; 
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.3); 
+            display: flex; flex-direction: column; position: relative;
+            overflow: hidden;
+        }
+        
+        /* Floating Header so it doesn't steal vertical space from the chart */
+        .preview-container h3 { 
+            position: absolute; top: 1rem; left: 1.5rem; margin: 0; z-index: 5;
+            background: rgba(30, 41, 59, 0.8); padding: 0.5rem 1rem; border-radius: 0.5rem;
+            font-size: 1rem; border: 1px solid var(--border);
+        }
+        
+        .svg-wrapper {
+            flex: 1;
+            position: relative; 
+            width: 100%;
+            height: 100%;
+        }
+        #vastu-svg { 
+            position: absolute; 
+            top: 0; left: 0; width: 100%; height: 100%; 
+            display: block;
+        }
+        
+        /* Editor Panel */
+        .editor-container { width: 400px; background: var(--card-bg); border-radius: 1rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.3); padding: 2rem; overflow-y: auto; box-sizing: border-box; z-index: 5; }
+        .editor-container h3 { margin-top: 0; font-size: 1.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.75rem; margin-bottom: 1.5rem; }
+        
+        label { display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.875rem; color: var(--text-muted); }
+        input, textarea { 
+            width: 100%; margin-bottom: 1.5rem; padding: 0.75rem; 
+            background-color: var(--bg-color); color: var(--text-main);
+            border: 1px solid var(--border); border-radius: 0.375rem; 
+            box-sizing: border-box; font-family: 'Inter', sans-serif; transition: border-color 0.2s; 
+        }
+        input:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2); }
+        textarea { height: 150px; resize: vertical; }
+        
+        #edit-id { background: #0f172a; cursor: not-allowed; opacity: 0.8; }
+        
+        button { width: 100%; padding: 0.75rem 1.5rem; background: var(--primary); color: white; border: none; border-radius: 0.375rem; cursor: pointer; font-weight: 600; font-size: 1rem; transition: background-color 0.2s; }
+        button:hover { background: var(--primary-hover); }
+        
+        #save-status { margin-top: 1rem; color: #34d399; font-weight: 600; text-align: center; display: none; background: #064e3b; padding: 0.5rem; border-radius: 0.375rem; border: 1px solid #059669; }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>Vastu Admin Portal</h1>
+        <a href="index.html">&larr; Back to Viewer</a>
+    </nav>
+    
+    <div class="main-content">
+        <div class="preview-container">
+            <h3>Visual Selector (Click chart to edit)</h3>
+            <div class="svg-wrapper">
+                <object id="vastu-svg" type="image/svg+xml" data="vastu.svg"></object>
+            </div>
+        </div>
+        
+        <div class="editor-container">
+            <h3>Edit Element Description</h3>
+            <label>Element ID (Locked)</label>
+            <input type="text" id="edit-id" readonly>
+            
+            <label>Display Name</label>
+            <input type="text" id="edit-name" placeholder="e.g., N1 - SOMA">
+            
+            <label>Detailed Description</label>
+            <textarea id="edit-desc" placeholder="Enter detailed description here..."></textarea>
+            
+            <button onclick="saveDescription()">Save Changes</button>
+            <div id="save-status">Saved successfully!</div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
